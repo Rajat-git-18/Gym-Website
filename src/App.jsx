@@ -5,23 +5,23 @@ const navLinks = ['Home', 'Programs', 'Trainers', 'Pricing', 'Contact']
 const programs = [
   {
     icon: '🏋️',
-    title: 'Strength Training',
-    desc: 'Build muscle and increase power with expert guidance and proven progression.',
+    title: 'Build Muscle Faster with Strength Training',
+    desc: 'Progressive workouts and expert form correction to build lean muscle faster.',
   },
   {
     icon: '🏃',
-    title: 'Cardio Fitness',
-    desc: 'Boost stamina, burn fat, and improve conditioning with elite cardio sessions.',
+    title: 'Burn Fat Efficiently with Cardio Programs',
+    desc: 'Smart cardio protocols designed to maximize fat loss and improve endurance.',
   },
   {
     icon: '🧑‍🏫',
-    title: 'Personal Training',
-    desc: 'Train 1:1 with certified coaches focused on your exact transformation goals.',
+    title: 'Achieve Your Goals with Personal Coaching',
+    desc: 'Personalized coaching, accountability, and plans that match your body goals.',
   },
   {
     icon: '🔥',
-    title: 'CrossFit',
-    desc: 'Push performance with dynamic functional workouts in a high-energy environment.',
+    title: 'High-Intensity CrossFit for Maximum Results',
+    desc: 'Powerful functional training to improve strength, conditioning, and confidence.',
   },
 ]
 
@@ -29,7 +29,7 @@ const trainers = [
   {
     name: 'Alex Carter',
     specialty: 'Strength Coach',
-    credibility: 'Certified Strength Coach | 7+ Years Experience',
+    credibility: 'Certified Strength Coach | 7+ Years Experience | 200+ Clients Trained',
     bio: 'Specializes in body recomposition and progressive overload plans.',
     image:
       'https://images.unsplash.com/photo-1567013127542-490d757e51fc?auto=format&fit=crop&w=700&q=80',
@@ -37,7 +37,7 @@ const trainers = [
   {
     name: 'Mia Johnson',
     specialty: 'HIIT Specialist',
-    credibility: 'HIIT & Conditioning Expert | 6+ Years Experience',
+    credibility: 'HIIT & Conditioning Expert | 6+ Years Experience | 180+ Clients Trained',
     bio: 'Helps members improve stamina and conditioning with smart intensity.',
     image:
       'https://images.unsplash.com/photo-1611672585731-fa10603fb9e0?auto=format&fit=crop&w=700&q=80',
@@ -45,7 +45,7 @@ const trainers = [
   {
     name: 'Ryan Walker',
     specialty: 'CrossFit Trainer',
-    credibility: 'CrossFit Level 2 Coach | 8+ Years Experience',
+    credibility: 'CrossFit Level 2 Coach | 8+ Years Experience | 240+ Clients Trained',
     bio: 'Focuses on athletic performance, mobility, and injury-free training.',
     image:
       'https://images.unsplash.com/photo-1579758629938-03607ccdbaba?auto=format&fit=crop&w=700&q=80',
@@ -56,20 +56,20 @@ const plans = [
   {
     name: 'Basic',
     price: '$39/mo',
-    subtitle: 'Great for building consistency',
+    subtitle: 'Best for building consistency',
     features: ['Gym Access', 'Locker Room', '2 Group Classes / Week'],
   },
   {
     name: 'Pro',
     price: '$69/mo',
-    subtitle: 'Perfect for serious transformation',
+    subtitle: 'Best for serious transformation',
     features: ['All Basic Features', 'Unlimited Classes', '1 PT Session / Week'],
     highlight: true,
   },
   {
     name: 'Elite',
     price: '$99/mo',
-    subtitle: 'Maximum support and accountability',
+    subtitle: 'Best for premium coaching support',
     features: ['All Pro Features', 'Nutrition Guidance', 'Priority Coaching'],
   },
 ]
@@ -84,15 +84,15 @@ const stats = [
 const testimonials = [
   {
     quote:
-      'UrbanFit completely changed my lifestyle. The trainers are amazing and the environment keeps me motivated.',
+      'I lost 8kg in just 2 months. The trainers here actually push you to improve every day.',
     name: 'Rahul Sharma',
   },
   {
-    quote: "Best gym experience I've ever had. Highly recommended!",
+    quote: "Best gym experience I've had. Clean environment and amazing coaching.",
     name: 'Aman Verma',
   },
   {
-    quote: 'I lost 10kg in 3 months. The results are real!',
+    quote: 'I gained strength and confidence within weeks. Highly recommended!',
     name: 'Neha Kapoor',
   },
 ]
@@ -111,6 +111,9 @@ const fadeInUp = {
 
 const ctaPrimary =
   'rounded-full bg-accent px-8 py-3.5 text-sm font-extrabold uppercase tracking-wide text-black transition duration-300 hover:scale-105 hover:shadow-[0_0_30px_rgba(98,224,13,0.45)]'
+
+const ctaSecondary =
+  'rounded-full border border-white/35 px-8 py-3.5 text-sm font-bold uppercase tracking-wide text-white transition duration-300 hover:scale-105 hover:border-accent hover:text-accent'
 
 function FadeInSection({ children, className = '', id }) {
   return (
@@ -163,17 +166,20 @@ function App() {
         >
           <p className="mb-4 text-sm font-bold uppercase tracking-[0.25em] text-accent">Premium Training Experience</p>
           <h1 className="text-4xl font-black leading-tight text-white sm:text-5xl lg:text-6xl">
-            Transform Your Body. Build Real Strength.
+            Get Fit, Build Strength, and See Real Results in 90 Days
           </h1>
           <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-slate-100 sm:text-lg">
-            Train with expert coaches, world-class equipment, and a community that pushes you to your limits.
+            Personalized training, expert coaches, and a proven system designed to transform your body faster.
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-4">
-            <a href="#pricing" className={ctaPrimary}>Start Your Transformation</a>
-            <a href="#programs" className="rounded-full border border-white/35 px-8 py-3.5 text-sm font-bold uppercase tracking-wide text-white transition hover:scale-105 hover:border-accent hover:text-accent">
-              View Programs
+            <a href="#pricing" className={ctaPrimary}>Start Your Transformation Today</a>
+            <a href="#free-trial" className={ctaSecondary}>
+              Claim Your Free Trial
             </a>
           </div>
+          <p className="mt-4 text-xs font-semibold uppercase tracking-[0.18em] text-slate-300 sm:text-sm">
+            500+ Members | Certified Trainers | Proven Results
+          </p>
         </motion.div>
       </section>
 
@@ -253,10 +259,20 @@ function App() {
                 {plan.features.map((feature) => <li key={feature}>- {feature}</li>)}
               </ul>
               <button type="button" className={`mt-8 w-full ${ctaPrimary}`}>
-                Join Now
+                Join Now & Start Training
               </button>
             </motion.div>
           ))}
+        </div>
+      </FadeInSection>
+
+      <FadeInSection id="free-trial" className="mx-auto max-w-6xl px-4 pb-20 sm:px-6">
+        <div className="rounded-3xl border border-accent/35 bg-gradient-to-r from-[#131313] via-[#0f1c04] to-[#0d0d0d] px-6 py-14 text-center">
+          <h2 className="text-3xl font-black sm:text-4xl">Start with a Free Trial Session</h2>
+          <p className="mx-auto mt-4 max-w-2xl text-base text-slate-200">
+            Experience our training, meet our coaches, and see the difference before you commit.
+          </p>
+          <a href="#contact" className={`mt-7 inline-block ${ctaPrimary}`}>Book Your Free Trial</a>
         </div>
       </FadeInSection>
 
@@ -294,8 +310,11 @@ function App() {
 
       <FadeInSection className="mx-auto max-w-6xl px-4 pb-20 sm:px-6">
         <div className="rounded-3xl border border-accent/30 bg-gradient-to-r from-accent/30 to-[#162906] px-6 py-14 text-center">
-          <h2 className="text-3xl font-black sm:text-4xl">Ready to Start Your Fitness Journey?</h2>
-          <a href="#pricing" className={`mt-6 inline-block ${ctaPrimary}`}>Join UrbanFit Today</a>
+          <h2 className="text-3xl font-black sm:text-4xl">Ready to Transform Your Body?</h2>
+          <p className="mx-auto mt-4 max-w-2xl text-base text-slate-100">
+            Join UrbanFit today and start your fitness journey with expert guidance.
+          </p>
+          <a href="#pricing" className={`mt-6 inline-block ${ctaPrimary}`}>Start Your Transformation Now</a>
         </div>
       </FadeInSection>
 
